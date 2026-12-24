@@ -138,6 +138,43 @@ FFFF-OS 的“操作系统”不是 Linux 发行版或内核移植，而是一�
   - 四组 SPEC 均 `[AOT-EXIT] code=0`，`Nodes: 9568579 (65.27% qnodes)`；单条命令超时在实板上需放宽到 5400 s 级别。
   - 实测速度提升主要来自把软件间接跳转分派替换为硬件 lookup；收益有限但正向，且 lookup 与 baseline 输出一致。
 
+### 3.9 AOT 采样/PGO 所需内容
+
+本节说明离线 AOT 采样（PGO）实际需要哪些输入和工具；当前仓库只保留工具和少量已归档 profile，**不包含 Factorio 的历史 18,360 站点 unaligned profile**。
+
+1. **待翻译的 guest ELF（固定哈希）**：采样对象必须是最终要运行的那份 ARM64 guest ELF，例如 Factorio 2.1.24 的 `build/a0/factorio/bin/arm64/factorio`（SHA-256 `cda871c258914ec16270c3f99ac2d971dffd28d0535c9e7dc639e52eb3189db8`）或 SPEC 的 `assets/spec2017/bin/deepsjeng_r.arm64.board`（SHA-256 `75bf043ed38241e2315b2edb3d84ed5f8da99df1f7054a1c4b8ed04b19e64a37`）。不同 ELF/版本不能混用 profile。
+2. **AOT 编译器与 baseline 控制可执行文件**：`aot/`（C++17 + Capstone 5.0.6，`source tools/env.sh` 后 `make -C aot all BUILD=...`）；先用 `--register-cache --eager-flags`（**不要加 `--hw-aot-lookup`**）构建 QEMU 可运行的 RV64 基线 ELF。`make a0-build`/`tools/a0_headless.py build` 会自动完成 Factorio 服务端解压、AOT 控制 ELF、PGO 插件、`rv_map.bin`/`bbs_meta.bin` 构建。
+3. **QEMU 用户态与插件环境**：`toolchains/qemu-rv64/bin/qemu-riscv64`（10.2.2，需带 `--enable-plugins` 的 plugin API 头文件 `toolchains/qemu-rv64/include/qemu/qemu-plugin.h`，由 `tools/env.sh` 导出 `QEMU_PLUGIN_INCLUDE`）；宿主 `gcc`、`pkg-config`、GLib 2.0 开发头库；采样插件源码 `tools/pgo/rv64_pgo_plugin.c`：
+   ```bash
+   gcc -O2 -fPIC -shared -I"$QEMU_PLUGIN_INCLUDE" \
+  $(pkg-config --cflags glib-2.0) tools/pgo/rv64_pgo_plugin.c \
+  -o build/a0/rv64_pgo_plugin.so $(pkg-config --libs glib-2.0)
+   ```
+4. **RV64→ARM64 PC/基本块映射**：`tools/pgo/prep_rv_map.py --elf-rv <baseline-rv-elf> --elf-arm <arm64-guest-elf> --out build/a0/map`，依赖宿主 GNU `readelf`/`nm`（binutils），生成 `rv_map.bin` 和 `bbs_meta.bin`；插件需要它们把 RV64 执行计数映射回 ARM64 guest PC。
+5. **确定性采样运行**：用 baseline RV64 控制 ELF 在 QEMU 中运行固定场景（例如 Factorio `--benchmark /path/vanilla.zip --benchmark-ticks 100 --benchmark-runs 1 --no-log-rotation`，单线程、隔离 IPv4、固定存档/种子），并传入插件参数：
+   ```bash
+   qemu-riscv64 -cpu rv64,zba=true,zbb=true,zbs=true,zicond=true \
+  -plugin build/a0/rv64_pgo_plugin.so,map=build/a0/map/rv_map.bin,out=build/a0/pgo_bench100 \
+  <baseline-rv-elf> --config <ini> --benchmark <save.zip> \
+  --benchmark-ticks 100 --benchmark-runs 1 --no-log-rotation
+   ```
+   插件输出 `<prefix>.bb.bin`（BB 命中）、`<prefix>.ind.txt`（间接边）、`<prefix>.unal.txt`（非对齐访问 PC）和 `<prefix>.breakdown.json`；workload 的结果/checksum 必须与原生 ARM64 对照一致后，profile 才可用。
+6. **转换为 AOT profile**：`assets/spec2017/scripts/make_profile.py --prefix <prefix> --meta build/a0/map/bbs_meta.bin --out <profile-dir> [--min-layout-hits 32] [--min-unaligned-hits 1]`，生成：
+   - `branch.edges`：`<from_hex> <to_hex> <hits>` 间接跳转采样，用于 `--branch-profile`（热间接分派特化）；
+   - `layout.edges`：`<from_hex> <to_hex> <hits>` 热边/布局采样，用于 `--layout-profile`（热代码布局与 memory call 守卫）；
+   - `unaligned.pcs`：每行一个 ARM64 guest PC（可带 `# hits=` 注释），用于 `--unaligned-profile`（热点非对齐访存生成字节回退，避免在 NaxRiscv 上落到 M-mode 软件模拟）。
+7. **重新翻译与校验**：把 profile 传给 AOT 编译器，例如：
+   ```bash
+   make -C aot BUILD=build/a0/aot PIE_IN=<arm64-elf> PIE_OUT=<out-elf> \
+  PIE_FLAGS="--register-cache --eager-flags \
+       --branch-profile <dir>/branch.edges \
+       --layout-profile <dir>/layout.edges \
+       --unaligned-profile <dir>/unaligned.pcs" pie
+   ```
+   处理硬件 lookup 变体时再加 `--hw-aot-lookup`，并用 `aot/tests/test_aot_lookup.py`/`assets/spec2017/scripts/verify_aot_lookup.py` 静态校验 CUSTOM-0；lookup 二进制不得交给 QEMU。
+
+**当前归档情况**：`assets/spec2017/profiles/deepsjeng_r.unaligned.pcs` 已归档（24 个 SPEC 非对齐站点），`assets/spec2017/scripts/{build_aot_sets.py,verify_aot_lookup.py}` 可复现 SPEC lookup AOT 目录；Factorio 的历史 `unaligned.pcs`（18,360 站点）未随当前资产归档，因此现有 `assets/factorio/factorio-aot-lookup.tar.xz` 只包含 `--register-cache --eager-flags --hw-aot-lookup`，不含 unaligned profile——这也是实板 439 s 启动的主要性能回归来源（旧版带 unaligned profile 的实板记录约 174.9 s）。需要恢复该性能时，按上述流程在 baseline Factorio AOT 上重新采样并重建 lookup 归档/底图。
+
 ## 4. 目录结构
 
 | 路径 | 内容 |
