@@ -1,0 +1,101 @@
+# Single source of truth for FFFF-OS (Minisys IV3.2 + QEMU virt parity).
+# Every cross-layer constant is derived once by `python3 -m tools.ffff_build.gen`.
+schema: 1
+profile: minisys_v1
+board: edk_a7_minisys_iv3_2_100t
+
+device:
+  part: xc7a100tfgg484-1
+  vivado: "2026.2"
+
+clocks:
+  sys_osc_hz: 100000000
+  # CPU and CLINT share MIG ui_clk: 193.939 MHz input -> PLL VCO 1454.545 MHz /16,
+  # rounded to Hz (11 ns UI period, 90.909 MHz).
+  cpu_hz: 90909091
+  mtime_hz: 90909091
+  eth_hz: 50000000
+
+cpu:
+  xlen: 64
+  decode_count: 2
+  alu_count: 2
+  rob_size: 32
+  lq_size: 8
+  sq_size: 8
+  dispatch_slots: 16
+  # Locked H0-1b 100 MHz tier (no L2); VIPT invariant enforces (bytes / ways) <= 4096.
+  l1i_bytes: 65536
+  l1i_ways: 16
+  l1d_bytes: 65536
+  l1d_ways: 16
+  # Optional on-chip TileLink L2 (0 or 131072; 256 KiB excluded on XC7A100T).
+  l2_bytes: 0
+  aot_lookup: false
+  aot_lookup_entries: 1024
+  ext_sram_aot: false
+  with_distributed_ram: true
+  pipe_ways_write: false
+  with_coherency: false
+  reset_vector: 0x80000000
+
+memory:
+  ddr_base: 0x80000000
+  ddr_size: 0x20000000
+  line_bytes: 64
+  ddr_mhz: 727  # Effective MT/s, CK = 363.636 MHz (tCK 2750 ps)
+  ddr_part: "MT41K256M16HA-125:E"
+  bootinfo_pa: 0x801FF000
+  bootinfo_size: 0x00001000
+  debug_rom_base: 0x00010000
+  debug_rom_size: 0x00010000
+  debug_rom_enabled: false
+
+mmio:
+  clint:
+    base: 0x02000000
+    size: 0x00010000
+    data_width: 64
+  plic:
+    base: 0x0C000000
+    size: 0x00400000
+    priority_bits: 2
+  uart:
+    base: 0x10000000
+    size: 0x00001000
+    irq: 1
+    baud: 115200
+  eth:
+    base: 0x10010000
+    size: 0x00010000
+    irq: 2
+    mtu: 1500
+    max_frame: 1522
+    slots_per_dir: 8
+    slot_bytes: 2048
+  sysctrl:
+    base: 0x10020000
+    size: 0x00001000
+    led_bits: 24
+
+boot:
+  magic: "FFSP"
+  version: 1
+  spi_read_opcode: 0x03
+  # Reserve 4 MiB for configuration. Use the first 16 MiB of the 32 MiB 20BA19 (3-byte reads).
+  toc_flash_addr: 0x00400000
+  flash_bytes_min: 0x01000000
+  align_bytes: 0x00001000
+  partitions:
+    - {name: ffff_os, load: 0x80000000}
+    - {name: bootinfo, load: 0x801FF000}
+
+network:
+  subnet: "10.77.0.0/24"
+  host_ip: "10.77.0.1"
+  board_ip: "10.77.0.2"
+  mac: "02:46:46:46:00:02"
+  game_udp_port: 34197
+  nbd_port: 10820
+  overlay_port: 10821
+  shell_port: 10822

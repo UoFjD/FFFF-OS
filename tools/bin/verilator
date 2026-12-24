@@ -1,0 +1,6 @@
+#!/bin/bash
+set -eu
+v="$(cd "$(dirname "$0")/../../toolchains/hdl/verilator" && pwd)"
+export VERILATOR_ROOT="$v/share/verilator"
+export LD_LIBRARY_PATH="$v/lib64${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+exec "$v/bin/verilator_bin" "$@"

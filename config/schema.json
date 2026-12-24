@@ -1,0 +1,184 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "profile", "board", "device", "clocks", "cpu", "memory", "mmio", "boot", "network"],
+  "properties": {
+    "schema": {"const": 1},
+    "profile": {"type": "string", "minLength": 1, "pattern": "^[a-z0-9_]+$"},
+    "board": {"type": "string", "minLength": 1},
+    "device": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["part", "vivado"],
+      "properties": {
+        "part": {"type": "string", "minLength": 1},
+        "vivado": {"type": "string", "minLength": 1}
+      }
+    },
+    "clocks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sys_osc_hz", "cpu_hz", "mtime_hz", "eth_hz"],
+      "properties": {
+        "sys_osc_hz": {"type": "integer", "minimum": 1000000},
+        "cpu_hz": {"type": "integer", "minimum": 1000000},
+        "mtime_hz": {"type": "integer", "minimum": 1000000},
+        "eth_hz": {"type": "integer", "const": 50000000}
+      }
+    },
+    "cpu": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "xlen", "decode_count", "alu_count", "rob_size", "lq_size", "sq_size",
+        "dispatch_slots", "l1i_bytes", "l1i_ways", "l1d_bytes", "l1d_ways",
+        "l2_bytes", "aot_lookup", "aot_lookup_entries", "ext_sram_aot",
+        "with_distributed_ram", "pipe_ways_write", "with_coherency", "reset_vector"
+      ],
+      "properties": {
+        "xlen": {"const": 64},
+        "decode_count": {"type": "integer", "enum": [1, 2]},
+        "alu_count": {"type": "integer", "enum": [1, 2]},
+        "rob_size": {"type": "integer", "minimum": 16, "maximum": 64},
+        "lq_size": {"type": "integer", "minimum": 4, "maximum": 32},
+        "sq_size": {"type": "integer", "minimum": 4, "maximum": 32},
+        "dispatch_slots": {"type": "integer", "minimum": 8, "maximum": 32},
+        "l1i_bytes": {"type": "integer", "enum": [16384, 32768, 65536]},
+        "l1i_ways": {"type": "integer", "enum": [4, 8, 16]},
+        "l1d_bytes": {"type": "integer", "enum": [16384, 32768, 65536]},
+        "l1d_ways": {"type": "integer", "enum": [4, 8, 16]},
+        "l2_bytes": {"type": "integer", "enum": [0, 65536, 131072]},
+        "aot_lookup": {"type": "boolean"},
+        "aot_lookup_entries": {"type": "integer", "enum": [256, 512, 1024]},
+        "ext_sram_aot": {"type": "boolean"},
+        "with_distributed_ram": {"type": "boolean"},
+        "pipe_ways_write": {"type": "boolean"},
+        "with_coherency": {"type": "boolean"},
+        "reset_vector": {"type": "integer", "minimum": 0, "maximum": 4294967295}
+      }
+    },
+    "memory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ddr_base", "ddr_size", "line_bytes", "ddr_mhz", "ddr_part",
+        "bootinfo_pa", "bootinfo_size", "debug_rom_base", "debug_rom_size", "debug_rom_enabled"
+      ],
+      "properties": {
+        "ddr_base": {"type": "integer", "minimum": 0},
+        "ddr_size": {"type": "integer", "minimum": 4096},
+        "line_bytes": {"const": 64},
+        "ddr_mhz": {"type": "integer", "minimum": 400},
+        "ddr_part": {"type": "string", "minLength": 1},
+        "bootinfo_pa": {"type": "integer", "minimum": 0},
+        "bootinfo_size": {"const": 4096},
+        "debug_rom_base": {"type": "integer", "minimum": 0},
+        "debug_rom_size": {"type": "integer", "minimum": 4096},
+        "debug_rom_enabled": {"type": "boolean"}
+      }
+    },
+    "mmio": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["clint", "plic", "uart", "eth", "sysctrl"],
+      "properties": {
+        "clint": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["base", "size", "data_width"],
+          "properties": {
+            "base": {"type": "integer", "minimum": 0},
+            "size": {"type": "integer", "minimum": 4096},
+            "data_width": {"type": "integer", "enum": [32, 64]}
+          }
+        },
+        "plic": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["base", "size", "priority_bits"],
+          "properties": {
+            "base": {"type": "integer", "minimum": 0},
+            "size": {"type": "integer", "minimum": 4096},
+            "priority_bits": {"type": "integer", "minimum": 1, "maximum": 8}
+          }
+        },
+        "uart": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["base", "size", "irq", "baud"],
+          "properties": {
+            "base": {"type": "integer", "minimum": 0},
+            "size": {"type": "integer", "minimum": 4096},
+            "irq": {"type": "integer", "minimum": 1, "maximum": 31},
+            "baud": {"type": "integer", "minimum": 9600}
+          }
+        },
+        "eth": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["base", "size", "irq", "mtu", "max_frame", "slots_per_dir", "slot_bytes"],
+          "properties": {
+            "base": {"type": "integer", "minimum": 0},
+            "size": {"type": "integer", "minimum": 4096},
+            "irq": {"type": "integer", "minimum": 1, "maximum": 31},
+            "mtu": {"type": "integer", "minimum": 576, "maximum": 1500},
+            "max_frame": {"type": "integer", "minimum": 64, "maximum": 2044},
+            "slots_per_dir": {"type": "integer", "enum": [2, 4, 8, 16]},
+            "slot_bytes": {"type": "integer", "enum": [2048, 4096]}
+          }
+        },
+        "sysctrl": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["base", "size", "led_bits"],
+          "properties": {
+            "base": {"type": "integer", "minimum": 0},
+            "size": {"type": "integer", "minimum": 4096},
+            "led_bits": {"const": 24}
+          }
+        }
+      }
+    },
+    "boot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["magic", "version", "spi_read_opcode", "toc_flash_addr", "flash_bytes_min", "align_bytes", "partitions"],
+      "properties": {
+        "magic": {"const": "FFSP"},
+        "version": {"const": 1},
+        "spi_read_opcode": {"type": "integer", "minimum": 0, "maximum": 255},
+        "toc_flash_addr": {"type": "integer", "minimum": 4096},
+        "flash_bytes_min": {"type": "integer", "minimum": 4194304},
+        "align_bytes": {"const": 4096},
+        "partitions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "load"],
+            "properties": {
+              "name": {"type": "string", "minLength": 1, "pattern": "^[a-z0-9_]+$"},
+              "load": {"type": "integer", "minimum": 0}
+            }
+          }
+        }
+      }
+    },
+    "network": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["subnet", "host_ip", "board_ip", "mac", "game_udp_port", "nbd_port", "overlay_port", "shell_port"],
+      "properties": {
+        "subnet": {"type": "string", "pattern": "^[0-9.]+/[0-9]+$"},
+        "host_ip": {"type": "string", "pattern": "^[0-9.]+$"},
+        "board_ip": {"type": "string", "pattern": "^[0-9.]+$"},
+        "mac": {"type": "string", "pattern": "^([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}$"},
+        "game_udp_port": {"type": "integer", "minimum": 1, "maximum": 65535},
+        "nbd_port": {"type": "integer", "minimum": 1, "maximum": 65535},
+        "overlay_port": {"type": "integer", "minimum": 1, "maximum": 65535},
+        "shell_port": {"type": "integer", "minimum": 1, "maximum": 65535}
+      }
+    }
+  }
+}

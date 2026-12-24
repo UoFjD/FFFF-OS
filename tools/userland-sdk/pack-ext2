@@ -1,0 +1,13 @@
+#!/usr/bin/env python3
+"""Uniform SDK entry: pack application ELFs into a restricted ext2 rev1 image."""
+import sys
+from pathlib import Path
+
+SDK_DIR = Path(__file__).resolve().parent
+if str(SDK_DIR) not in sys.path:
+    sys.path.insert(0, str(SDK_DIR))
+
+from sdk import main_pack_ext2  # noqa: E402
+
+if __name__ == "__main__":
+    raise SystemExit(main_pack_ext2())

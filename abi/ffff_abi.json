@@ -1,0 +1,1188 @@
+{
+  "abi_version": 2,
+  "name": "ffff-os-native-abi",
+  "status": "frozen-v1+v2-additive",
+  "syscalls": [
+    {
+      "name": "SYS_EXIT",
+      "number": 1,
+      "group": "task"
+    },
+    {
+      "name": "SYS_YIELD",
+      "number": 2,
+      "group": "task"
+    },
+    {
+      "name": "SYS_GETTID",
+      "number": 3,
+      "group": "task"
+    },
+    {
+      "name": "SYS_GETPID",
+      "number": 4,
+      "group": "task"
+    },
+    {
+      "name": "SYS_THREAD_CREATE",
+      "number": 5,
+      "group": "task"
+    },
+    {
+      "name": "SYS_THREAD_JOIN",
+      "number": 6,
+      "group": "task"
+    },
+    {
+      "name": "SYS_THREAD_EXIT",
+      "number": 7,
+      "group": "task"
+    },
+    {
+      "name": "SYS_PARK",
+      "number": 16,
+      "group": "task"
+    },
+    {
+      "name": "SYS_WAKE",
+      "number": 17,
+      "group": "task"
+    },
+    {
+      "name": "SYS_SLEEP_UNTIL",
+      "number": 18,
+      "group": "time"
+    },
+    {
+      "name": "SYS_CLOCK_INFO",
+      "number": 19,
+      "group": "time"
+    },
+    {
+      "name": "SYS_VM_MMAP",
+      "number": 32,
+      "group": "vm"
+    },
+    {
+      "name": "SYS_VM_UNMAP",
+      "number": 33,
+      "group": "vm"
+    },
+    {
+      "name": "SYS_VM_MAP_FILE",
+      "number": 34,
+      "group": "vm"
+    },
+    {
+      "name": "SYS_VM_PROTECT",
+      "number": 35,
+      "group": "vm"
+    },
+    {
+      "name": "SYS_VM_DONTNEED",
+      "number": 36,
+      "group": "vm"
+    },
+    {
+      "name": "SYS_VM_STATS",
+      "number": 37,
+      "group": "vm"
+    },
+    {
+      "name": "SYS_MSYNC",
+      "number": 38,
+      "group": "vm"
+    },
+    {
+      "name": "SYS_OPEN",
+      "number": 48,
+      "group": "fs"
+    },
+    {
+      "name": "SYS_CLOSE",
+      "number": 49,
+      "group": "fs"
+    },
+    {
+      "name": "SYS_READ",
+      "number": 50,
+      "group": "fs"
+    },
+    {
+      "name": "SYS_WRITE",
+      "number": 51,
+      "group": "fs"
+    },
+    {
+      "name": "SYS_PREAD",
+      "number": 52,
+      "group": "fs"
+    },
+    {
+      "name": "SYS_PWRITE",
+      "number": 53,
+      "group": "fs"
+    },
+    {
+      "name": "SYS_STAT",
+      "number": 54,
+      "group": "fs"
+    },
+    {
+      "name": "SYS_READDIR",
+      "number": 55,
+      "group": "fs"
+    },
+    {
+      "name": "SYS_MKDIR",
+      "number": 56,
+      "group": "fs"
+    },
+    {
+      "name": "SYS_RMDIR",
+      "number": 57,
+      "group": "fs"
+    },
+    {
+      "name": "SYS_UNLINK",
+      "number": 58,
+      "group": "fs"
+    },
+    {
+      "name": "SYS_RENAME",
+      "number": 59,
+      "group": "fs"
+    },
+    {
+      "name": "SYS_TRUNCATE",
+      "number": 60,
+      "group": "fs"
+    },
+    {
+      "name": "SYS_FSYNC",
+      "number": 61,
+      "group": "fs"
+    },
+    {
+      "name": "SYS_FSTAT",
+      "number": 62,
+      "group": "fs"
+    },
+    {
+      "name": "SYS_LSEEK",
+      "number": 63,
+      "group": "fs"
+    },
+    {
+      "name": "SYS_UDP_OPEN",
+      "number": 64,
+      "group": "net"
+    },
+    {
+      "name": "SYS_UDP_BIND",
+      "number": 65,
+      "group": "net"
+    },
+    {
+      "name": "SYS_UDP_SENDTO",
+      "number": 66,
+      "group": "net"
+    },
+    {
+      "name": "SYS_UDP_RECVFROM",
+      "number": 67,
+      "group": "net"
+    },
+    {
+      "name": "SYS_UDP_CLOSE",
+      "number": 68,
+      "group": "net"
+    },
+    {
+      "name": "SYS_UDP_GETSOCKNAME",
+      "number": 69,
+      "group": "net"
+    },
+    {
+      "name": "SYS_UDP_POLL",
+      "number": 70,
+      "group": "net"
+    },
+    {
+      "name": "SYS_DUP",
+      "number": 71,
+      "group": "fs"
+    },
+    {
+      "name": "SYS_DUP2",
+      "number": 72,
+      "group": "fs"
+    },
+    {
+      "name": "SYS_PIPE",
+      "number": 73,
+      "group": "fs"
+    },
+    {
+      "name": "SYS_POLL",
+      "number": 74,
+      "group": "fs"
+    },
+    {
+      "name": "SYS_FLOCK",
+      "number": 75,
+      "group": "fs"
+    },
+    {
+      "name": "SYS_STATVFS",
+      "number": 76,
+      "group": "fs"
+    },
+    {
+      "name": "SYS_FD_PATH",
+      "number": 77,
+      "group": "fs"
+    },
+    {
+      "name": "SYS_FCNTL",
+      "number": 78,
+      "group": "fs"
+    },
+    {
+      "name": "SYS_CONSOLE_WRITE",
+      "number": 80,
+      "group": "system"
+    },
+    {
+      "name": "SYS_CONSOLE_READ",
+      "number": 81,
+      "group": "system"
+    },
+    {
+      "name": "SYS_GETRANDOM",
+      "number": 82,
+      "group": "system"
+    },
+    {
+      "name": "SYS_SPAWN",
+      "number": 83,
+      "group": "task"
+    },
+    {
+      "name": "SYS_WAIT",
+      "number": 84,
+      "group": "task"
+    },
+    {
+      "name": "SYS_KILL",
+      "number": 85,
+      "group": "signal"
+    },
+    {
+      "name": "SYS_GETPPID",
+      "number": 86,
+      "group": "task"
+    },
+    {
+      "name": "SYS_SIGACTION",
+      "number": 87,
+      "group": "signal"
+    },
+    {
+      "name": "SYS_SIGRETURN",
+      "number": 88,
+      "group": "signal"
+    },
+    {
+      "name": "SYS_SIGPROCMASK",
+      "number": 89,
+      "group": "signal"
+    },
+    {
+      "name": "SYS_STATX",
+      "number": 79,
+      "group": "fs"
+    },
+    {
+      "name": "SYS_FSTATX",
+      "number": 90,
+      "group": "fs"
+    },
+    {
+      "name": "SYS_CAP_GET",
+      "number": 91,
+      "group": "system"
+    },
+    {
+      "name": "SYS_CAP_SET",
+      "number": 92,
+      "group": "system"
+    }
+  ],
+  "errors": [
+    {
+      "name": "EPERM",
+      "code": 1
+    },
+    {
+      "name": "ENOENT",
+      "code": 2
+    },
+    {
+      "name": "ESRCH",
+      "code": 3
+    },
+    {
+      "name": "EINTR",
+      "code": 4
+    },
+    {
+      "name": "EIO",
+      "code": 5
+    },
+    {
+      "name": "ENOEXEC",
+      "code": 8
+    },
+    {
+      "name": "EBADF",
+      "code": 9
+    },
+    {
+      "name": "ECHILD",
+      "code": 10
+    },
+    {
+      "name": "EAGAIN",
+      "code": 11
+    },
+    {
+      "name": "ENOMEM",
+      "code": 12
+    },
+    {
+      "name": "EACCES",
+      "code": 13
+    },
+    {
+      "name": "EFAULT",
+      "code": 14
+    },
+    {
+      "name": "EBUSY",
+      "code": 16
+    },
+    {
+      "name": "EEXIST",
+      "code": 17
+    },
+    {
+      "name": "ENODEV",
+      "code": 19
+    },
+    {
+      "name": "ENOTDIR",
+      "code": 20
+    },
+    {
+      "name": "EISDIR",
+      "code": 21
+    },
+    {
+      "name": "EINVAL",
+      "code": 22
+    },
+    {
+      "name": "EMFILE",
+      "code": 24
+    },
+    {
+      "name": "ENOSPC",
+      "code": 28
+    },
+    {
+      "name": "EROFS",
+      "code": 30
+    },
+    {
+      "name": "EPIPE",
+      "code": 32
+    },
+    {
+      "name": "ENAMETOOLONG",
+      "code": 36
+    },
+    {
+      "name": "ENOSYS",
+      "code": 38
+    },
+    {
+      "name": "ENOTEMPTY",
+      "code": 39
+    },
+    {
+      "name": "EADDRINUSE",
+      "code": 98
+    },
+    {
+      "name": "ECONNRESET",
+      "code": 104
+    },
+    {
+      "name": "ENOTCONN",
+      "code": 107
+    },
+    {
+      "name": "ETIMEDOUT",
+      "code": 110
+    },
+    {
+      "name": "ESTALE",
+      "code": 116
+    }
+  ],
+  "flags": {
+    "prot": [
+      {
+        "name": "PROT_READ",
+        "type": "u32",
+        "value": 1
+      },
+      {
+        "name": "PROT_WRITE",
+        "type": "u32",
+        "value": 2
+      },
+      {
+        "name": "PROT_EXEC",
+        "type": "u32",
+        "value": 4
+      }
+    ],
+    "map": [
+      {
+        "name": "MAP_FILE_PRIVATE",
+        "type": "u32",
+        "value": 1
+      },
+      {
+        "name": "MAP_FILE_SHARED",
+        "type": "u32",
+        "value": 2
+      }
+    ],
+    "open": [
+      {
+        "name": "O_ACCMODE",
+        "type": "u32",
+        "value": 3
+      },
+      {
+        "name": "O_APPEND",
+        "type": "u32",
+        "value": 64
+      },
+      {
+        "name": "O_CLOEXEC",
+        "type": "u32",
+        "value": 256
+      },
+      {
+        "name": "O_CREAT",
+        "type": "u32",
+        "value": 16
+      },
+      {
+        "name": "O_EXCL",
+        "type": "u32",
+        "value": 128
+      },
+      {
+        "name": "O_NONBLOCK",
+        "type": "u32",
+        "value": 2048
+      },
+      {
+        "name": "O_RDONLY",
+        "type": "u32",
+        "value": 0
+      },
+      {
+        "name": "O_RDWR",
+        "type": "u32",
+        "value": 2
+      },
+      {
+        "name": "O_TRUNC",
+        "type": "u32",
+        "value": 32
+      },
+      {
+        "name": "O_WRONLY",
+        "type": "u32",
+        "value": 1
+      }
+    ],
+    "poll": [
+      {
+        "name": "POLL_READABLE",
+        "type": "u32",
+        "value": 1
+      },
+      {
+        "name": "POLL_WRITABLE",
+        "type": "u32",
+        "value": 2
+      },
+      {
+        "name": "POLL_PEER_CLOSED",
+        "type": "u32",
+        "value": 4
+      },
+      {
+        "name": "POLL_ERROR",
+        "type": "u32",
+        "value": 32
+      }
+    ],
+    "fcntl": [
+      {
+        "name": "F_GETFD",
+        "type": "u32",
+        "value": 1
+      },
+      {
+        "name": "F_SETFD",
+        "type": "u32",
+        "value": 2
+      },
+      {
+        "name": "F_GETFL",
+        "type": "u32",
+        "value": 3
+      },
+      {
+        "name": "F_SETFL",
+        "type": "u32",
+        "value": 4
+      },
+      {
+        "name": "FD_CLOEXEC",
+        "type": "u32",
+        "value": 1
+      }
+    ],
+    "spawn": [
+      {
+        "name": "SPAWN_FD_CLOSE",
+        "type": "u32",
+        "value": 0
+      },
+      {
+        "name": "SPAWN_FD_DUP2",
+        "type": "u32",
+        "value": 1
+      },
+      {
+        "name": "SPAWN_FD_OPEN",
+        "type": "u32",
+        "value": 2
+      }
+    ],
+    "wait": [
+      {
+        "name": "WNOHANG",
+        "type": "u32",
+        "value": 1
+      }
+    ],
+    "signal": [
+      {
+        "name": "SIGKILL",
+        "type": "u32",
+        "value": 9
+      },
+      {
+        "name": "SIGTERM",
+        "type": "u32",
+        "value": 15
+      },
+      {
+        "name": "SIGCHLD",
+        "type": "u32",
+        "value": 17
+      },
+      {
+        "name": "SIG_DFL",
+        "type": "u64",
+        "value": 0
+      },
+      {
+        "name": "SIG_IGN",
+        "type": "u64",
+        "value": 1
+      },
+      {
+        "name": "SIG_BLOCK",
+        "type": "u32",
+        "value": 0
+      },
+      {
+        "name": "SIG_UNBLOCK",
+        "type": "u32",
+        "value": 1
+      },
+      {
+        "name": "SIG_SETMASK",
+        "type": "u32",
+        "value": 2
+      }
+    ],
+    "stat": [
+      {
+        "name": "STATX_VERSION",
+        "type": "u32",
+        "value": 1
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "name": "CAP_FS_READ",
+      "bit": 0
+    },
+    {
+      "name": "CAP_FS_WRITE",
+      "bit": 1
+    },
+    {
+      "name": "CAP_NET_UDP",
+      "bit": 2
+    },
+    {
+      "name": "CAP_VM_MAP",
+      "bit": 3
+    },
+    {
+      "name": "CAP_TASK",
+      "bit": 4
+    },
+    {
+      "name": "CAP_CONSOLE",
+      "bit": 5
+    },
+    {
+      "name": "CAP_TIME",
+      "bit": 6
+    },
+    {
+      "name": "CAP_RANDOM",
+      "bit": 7
+    }
+  ],
+  "structs": [
+    {
+      "name": "VmMapFileReq",
+      "source": "os/src/syscall.rs",
+      "size": 40,
+      "align": 8,
+      "fields": [
+        {
+          "name": "va_hint",
+          "type": "u64"
+        },
+        {
+          "name": "len",
+          "type": "u64"
+        },
+        {
+          "name": "file_off",
+          "type": "u64"
+        },
+        {
+          "name": "file_bytes",
+          "type": "u64"
+        },
+        {
+          "name": "prot",
+          "type": "u32"
+        },
+        {
+          "name": "flags",
+          "type": "u32"
+        }
+      ]
+    },
+    {
+      "name": "VmStatsAbi",
+      "source": "os/src/syscall.rs",
+      "size": 48,
+      "align": 8,
+      "fields": [
+        {
+          "name": "total_frames",
+          "type": "u64"
+        },
+        {
+          "name": "free_frames",
+          "type": "u64"
+        },
+        {
+          "name": "mapped_user_pages",
+          "type": "u64"
+        },
+        {
+          "name": "clean_file_pages",
+          "type": "u64"
+        },
+        {
+          "name": "file_faults",
+          "type": "u64"
+        },
+        {
+          "name": "reclaimed_file_pages",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "StatVfsAbi",
+      "source": "os/src/syscall.rs",
+      "size": 56,
+      "align": 8,
+      "fields": [
+        {
+          "name": "bsize",
+          "type": "u64"
+        },
+        {
+          "name": "frsize",
+          "type": "u64"
+        },
+        {
+          "name": "blocks",
+          "type": "u64"
+        },
+        {
+          "name": "bfree",
+          "type": "u64"
+        },
+        {
+          "name": "bavail",
+          "type": "u64"
+        },
+        {
+          "name": "files",
+          "type": "u64"
+        },
+        {
+          "name": "ffree",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "ClockInfoAbi",
+      "source": "os/src/syscall.rs",
+      "user_name": "ClockInfo",
+      "size": 24,
+      "align": 8,
+      "fields": [
+        {
+          "name": "mtime_hz",
+          "type": "u64"
+        },
+        {
+          "name": "boot_unix_sec",
+          "type": "u64"
+        },
+        {
+          "name": "monotonic_ns",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "UdpPeerAbi",
+      "source": "os/src/syscall.rs",
+      "user_name": "UdpPeer",
+      "size": 8,
+      "align": 2,
+      "fields": [
+        {
+          "name": "ip",
+          "type": "[u8; 4]"
+        },
+        {
+          "name": "port",
+          "type": "u16"
+        },
+        {
+          "name": "_pad",
+          "type": "u16"
+        }
+      ]
+    },
+    {
+      "name": "DirEntryAbi",
+      "source": "os/src/syscall.rs",
+      "user_name": "DirEntry",
+      "size": 128,
+      "align": 8,
+      "fields": [
+        {
+          "name": "size",
+          "type": "u64"
+        },
+        {
+          "name": "kind",
+          "type": "u8"
+        },
+        {
+          "name": "name_len",
+          "type": "u8"
+        },
+        {
+          "name": "_pad",
+          "type": "[u8; 6]"
+        },
+        {
+          "name": "name",
+          "type": "[u8; 112]"
+        }
+      ]
+    },
+    {
+      "name": "FileStat",
+      "source": "os/src/fs/mod.rs",
+      "user_name": "FileStat",
+      "size": 24,
+      "align": 8,
+      "fields": [
+        {
+          "name": "file_id",
+          "type": "u64"
+        },
+        {
+          "name": "size",
+          "type": "u64"
+        },
+        {
+          "name": "mode",
+          "type": "u32"
+        },
+        {
+          "name": "kind",
+          "type": "u8"
+        },
+        {
+          "name": "_pad",
+          "type": "[u8; 3]"
+        }
+      ]
+    },
+    {
+      "name": "PollFdAbi",
+      "source": "os/src/syscall.rs",
+      "user_name": "PollFd",
+      "size": 16,
+      "align": 4,
+      "fields": [
+        {
+          "name": "fd",
+          "type": "i32"
+        },
+        {
+          "name": "_pad",
+          "type": "u32"
+        },
+        {
+          "name": "events",
+          "type": "u32"
+        },
+        {
+          "name": "revents",
+          "type": "u32"
+        }
+      ]
+    },
+    {
+      "name": "PipeFdsAbi",
+      "source": "os/src/syscall.rs",
+      "user_name": "PipeFds",
+      "size": 8,
+      "align": 4,
+      "fields": [
+        {
+          "name": "read_fd",
+          "type": "i32"
+        },
+        {
+          "name": "write_fd",
+          "type": "i32"
+        }
+      ]
+    },
+    {
+      "name": "SpawnStrRefAbi",
+      "source": "os/src/syscall.rs",
+      "user_name": "SpawnStrRef",
+      "size": 16,
+      "align": 8,
+      "fields": [
+        {
+          "name": "ptr",
+          "type": "u64"
+        },
+        {
+          "name": "len",
+          "type": "u32"
+        },
+        {
+          "name": "_pad",
+          "type": "u32"
+        }
+      ]
+    },
+    {
+      "name": "SpawnFdActionAbi",
+      "source": "os/src/syscall.rs",
+      "user_name": "SpawnFdAction",
+      "size": 40,
+      "align": 8,
+      "fields": [
+        {
+          "name": "kind",
+          "type": "u32"
+        },
+        {
+          "name": "flags",
+          "type": "u32"
+        },
+        {
+          "name": "fd",
+          "type": "i32"
+        },
+        {
+          "name": "src_fd",
+          "type": "i32"
+        },
+        {
+          "name": "mode",
+          "type": "u32"
+        },
+        {
+          "name": "_pad",
+          "type": "u32"
+        },
+        {
+          "name": "path_ptr",
+          "type": "u64"
+        },
+        {
+          "name": "path_len",
+          "type": "u32"
+        },
+        {
+          "name": "_pad2",
+          "type": "u32"
+        }
+      ]
+    },
+    {
+      "name": "SpawnSpecAbi",
+      "source": "os/src/syscall.rs",
+      "user_name": "SpawnSpec",
+      "size": 64,
+      "align": 8,
+      "fields": [
+        {
+          "name": "argv_ptr",
+          "type": "u64"
+        },
+        {
+          "name": "argv_count",
+          "type": "u32"
+        },
+        {
+          "name": "_pad0",
+          "type": "u32"
+        },
+        {
+          "name": "envp_ptr",
+          "type": "u64"
+        },
+        {
+          "name": "envp_count",
+          "type": "u32"
+        },
+        {
+          "name": "_pad1",
+          "type": "u32"
+        },
+        {
+          "name": "cwd_ptr",
+          "type": "u64"
+        },
+        {
+          "name": "cwd_len",
+          "type": "u32"
+        },
+        {
+          "name": "_pad2",
+          "type": "u32"
+        },
+        {
+          "name": "actions_ptr",
+          "type": "u64"
+        },
+        {
+          "name": "actions_count",
+          "type": "u32"
+        },
+        {
+          "name": "flags",
+          "type": "u32"
+        }
+      ]
+    },
+    {
+      "name": "SigActionAbi",
+      "source": "os/src/syscall.rs",
+      "user_name": "SigAction",
+      "size": 24,
+      "align": 8,
+      "fields": [
+        {
+          "name": "handler",
+          "type": "u64"
+        },
+        {
+          "name": "restorer",
+          "type": "u64"
+        },
+        {
+          "name": "flags",
+          "type": "u32"
+        },
+        {
+          "name": "mask",
+          "type": "u32"
+        }
+      ]
+    },
+    {
+      "name": "SignalFrameAbi",
+      "source": "os/src/syscall.rs",
+      "size": 560,
+      "align": 8,
+      "fields": [
+        {
+          "name": "magic",
+          "type": "u64"
+        },
+        {
+          "name": "signo",
+          "type": "u64"
+        },
+        {
+          "name": "saved_mask",
+          "type": "u64"
+        },
+        {
+          "name": "regs",
+          "type": "[u64; 32]"
+        },
+        {
+          "name": "sepc",
+          "type": "u64"
+        },
+        {
+          "name": "sstatus",
+          "type": "u64"
+        },
+        {
+          "name": "fp_f",
+          "type": "[u64; 32]"
+        },
+        {
+          "name": "fcsr",
+          "type": "u32"
+        },
+        {
+          "name": "_pad",
+          "type": "u32"
+        }
+      ]
+    },
+    {
+      "name": "FileStatEx",
+      "source": "os/src/fs/mod.rs",
+      "user_name": "FileStatEx",
+      "size": 80,
+      "align": 8,
+      "fields": [
+        {
+          "name": "version",
+          "type": "u32"
+        },
+        {
+          "name": "kind",
+          "type": "u8"
+        },
+        {
+          "name": "_pad0",
+          "type": "[u8; 3]"
+        },
+        {
+          "name": "mode",
+          "type": "u32"
+        },
+        {
+          "name": "_pad1",
+          "type": "u32"
+        },
+        {
+          "name": "file_id",
+          "type": "u64"
+        },
+        {
+          "name": "size",
+          "type": "u64"
+        },
+        {
+          "name": "blocks",
+          "type": "u64"
+        },
+        {
+          "name": "mtime",
+          "type": "u64"
+        },
+        {
+          "name": "ctime",
+          "type": "u64"
+        },
+        {
+          "name": "atime",
+          "type": "u64"
+        },
+        {
+          "name": "uid",
+          "type": "u32"
+        },
+        {
+          "name": "gid",
+          "type": "u32"
+        },
+        {
+          "name": "links",
+          "type": "u32"
+        },
+        {
+          "name": "raw_mode",
+          "type": "u32"
+        }
+      ]
+    }
+  ]
+}

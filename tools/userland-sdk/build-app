@@ -1,0 +1,13 @@
+#!/usr/bin/env python3
+"""Uniform SDK entry: build a Rust/C/C++ FFFF-OS user application."""
+import sys
+from pathlib import Path
+
+SDK_DIR = Path(__file__).resolve().parent
+if str(SDK_DIR) not in sys.path:
+    sys.path.insert(0, str(SDK_DIR))
+
+from sdk import main_build_app  # noqa: E402
+
+if __name__ == "__main__":
+    raise SystemExit(main_build_app())

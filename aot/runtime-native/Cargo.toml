@@ -1,0 +1,25 @@
+[package]
+name = "aot-runner"
+version = "0.1.0"
+edition = "2021"
+build = "build.rs"
+
+[dependencies]
+libm = "0.2"
+
+[[bin]]
+name = "aot_runner"
+path = "src/main.rs"
+test = false
+bench = false
+
+[profile.dev]
+panic = "abort"
+opt-level = 1
+
+[profile.release]
+panic = "abort"
+opt-level = 3
+lto = false
+codegen-units = 1
+debug = false

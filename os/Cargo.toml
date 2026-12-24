@@ -1,0 +1,32 @@
+[package]
+name = "ffff-os"
+version = "0.1.0"
+edition = "2021"
+build = "build.rs"
+
+[features]
+default = []
+# Preserves the standalone M0 bare-metal self-test binary with strictly 0 FP instructions.
+m0-selftest = []
+# Explicit debug-only fallback to compile-time Minisys BootInfo defaults; must stay off for real boot.
+debug-default-bootinfo = []
+
+[dependencies]
+smoltcp = { version = "0.14.0", default-features = false, features = ["alloc", "medium-ethernet", "proto-ipv4", "socket-tcp", "socket-udp", "socket-icmp"] }
+
+[[bin]]
+name = "ffff-os"
+path = "src/main.rs"
+test = false
+bench = false
+
+[profile.dev]
+panic = "abort"
+opt-level = 1
+
+[profile.release]
+panic = "abort"
+opt-level = "s"
+lto = false
+codegen-units = 1
+debug = true

@@ -1,0 +1,13 @@
+#[cfg(not(feature = "m0-selftest"))]
+pub mod accounting;
+#[cfg(not(feature = "m0-selftest"))]
+pub mod buddy;
+#[cfg(not(feature = "m0-selftest"))]
+pub mod cache_budget;
+#[cfg(not(feature = "m0-selftest"))]
+pub mod heap;
+#[cfg(not(feature = "m0-selftest"))]
+pub mod oom;
+pub mod sv39;
+#[cfg(not(feature = "m0-selftest"))]
+pub mod vm;

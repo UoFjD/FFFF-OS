@@ -1,0 +1,118 @@
+{
+  "entries": [
+    {
+      "id": "rustc",
+      "path": "toolchains/rust/bin/rustc",
+      "role": "Rust no_std compiler",
+      "sha256": "4b5fa0c9e8728ad557ac46724cfeee63b8e5849dd3c3e93f9f21ff32967730df",
+      "version": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+    },
+    {
+      "id": "cargo",
+      "path": "toolchains/rust/bin/cargo",
+      "role": "Rust build tool (recorded; SDK build-app invokes rustc directly)",
+      "sha256": "f5feea24962b670205ff7e8d9d465e4a2444f8e5b741beb063d3060d09c40f7f",
+      "version": "cargo 1.100.1 (3acc79c0c 2026-11-05)"
+    },
+    {
+      "id": "gcc",
+      "path": "toolchains/rv64/bin/riscv64-buildroot-linux-gnu-gcc",
+      "role": "RV64 C compiler driver (buildroot toolchain wrapper)",
+      "sha256": "284889875bb5d1ebeb9831e40be24b40e9b5ef5e59a2baaaecaf979b5408cc04",
+      "version": "riscv64-buildroot-linux-gnu-gcc.br_real (Buildroot 2021.11-12449-g1bef613319) 13.3.0"
+    },
+    {
+      "id": "gcc.br_real",
+      "path": "toolchains/rv64/bin/riscv64-buildroot-linux-gnu-gcc.br_real",
+      "role": "RV64 C compiler real binary",
+      "sha256": "83394716c830345f21c5f76a3afc045c9b1ec41cc538b0d8a92f00db5d64b93d",
+      "version": "riscv64-buildroot-linux-gnu-gcc.br_real (Buildroot 2021.11-12449-g1bef613319) 13.3.0"
+    },
+    {
+      "id": "g++",
+      "path": "toolchains/rv64/bin/riscv64-buildroot-linux-gnu-g++",
+      "role": "RV64 C++ compiler driver",
+      "sha256": "284889875bb5d1ebeb9831e40be24b40e9b5ef5e59a2baaaecaf979b5408cc04",
+      "version": "riscv64-buildroot-linux-gnu-g++.br_real (Buildroot 2021.11-12449-g1bef613319) 13.3.0"
+    },
+    {
+      "id": "g++.br_real",
+      "path": "toolchains/rv64/bin/riscv64-buildroot-linux-gnu-g++.br_real",
+      "role": "RV64 C++ compiler real binary",
+      "sha256": "4cef697e2e0c129d4c69f70ebf74fa9d5261816a13728c18a31dec02b42ff4d3",
+      "version": "riscv64-buildroot-linux-gnu-g++.br_real (Buildroot 2021.11-12449-g1bef613319) 13.3.0"
+    },
+    {
+      "id": "as",
+      "path": "toolchains/rv64/bin/riscv64-buildroot-linux-gnu-as",
+      "role": "RV64 binutils as",
+      "sha256": "bc8e49bdf8adc52474749544f52c980020e889a7cf3710ac8d0fb761dca6c548",
+      "version": "GNU assembler (GNU Binutils) 2.41"
+    },
+    {
+      "id": "ld",
+      "path": "toolchains/rv64/bin/riscv64-buildroot-linux-gnu-ld",
+      "role": "RV64 binutils ld",
+      "sha256": "6568636a5fa1f7b4199be7b8aefecd8b40d11e4659c7edc6e35fe89d85984469",
+      "version": "GNU ld (GNU Binutils) 2.41"
+    },
+    {
+      "id": "objcopy",
+      "path": "toolchains/rv64/bin/riscv64-buildroot-linux-gnu-objcopy",
+      "role": "RV64 binutils objcopy",
+      "sha256": "c7683050e8f68b423df5eb22093abc5168f1b870a9413085fcd890ae7787c5b9",
+      "version": "GNU objcopy (GNU Binutils) 2.41"
+    },
+    {
+      "id": "readelf",
+      "path": "toolchains/rv64/bin/riscv64-buildroot-linux-gnu-readelf",
+      "role": "RV64 binutils readelf",
+      "sha256": "0e0a863d230096a48662ec9f48258b711db83c1073acccb98dc4475de4647777",
+      "version": "GNU readelf (GNU Binutils) 2.41"
+    },
+    {
+      "id": "objdump",
+      "path": "toolchains/rv64/bin/riscv64-buildroot-linux-gnu-objdump",
+      "role": "RV64 binutils objdump",
+      "sha256": "a5cf837ef42f9f5dd60ee3976a729673691318151c00ad3d0c1a4f559168e68b",
+      "version": "GNU objdump (GNU Binutils) 2.41"
+    },
+    {
+      "id": "qemu-riscv64",
+      "path": "toolchains/qemu-rv64/bin/qemu-riscv64",
+      "role": "QEMU RISC-V user emulator (recorded)",
+      "sha256": "6b0e6fcf4d2d70612c8a5332cc0f0f77e692ed5daeb977eaf663523e9b458301",
+      "version": "qemu-riscv64 version 10.2.2"
+    },
+    {
+      "id": "qemu-system-riscv64",
+      "path": "toolchains/qemu-rv64/bin/qemu-system-riscv64",
+      "role": "QEMU RISC-V system emulator for qemu-run",
+      "sha256": "3f0f015a9deaac230edbb4f32622b8640818f725fcc9be2285a7a74fbfd1a32b",
+      "version": "QEMU emulator version 10.2.2"
+    },
+    {
+      "id": "qemu-img",
+      "path": "toolchains/qemu-tools/qemu-img",
+      "role": "Host qcow2/NBD block tool for PageFS gates",
+      "sha256": "47fdd4c89e119d30eaac5496e8a93e17f85a4978596a8ee42a00dc8af3e7b1fe",
+      "version": "qemu-img version 11.1.3 (qemu-11.1.3-1.fc45)"
+    },
+    {
+      "id": "qemu-nbd",
+      "path": "toolchains/qemu-tools/qemu-nbd",
+      "role": "Host qcow2/NBD block tool for PageFS gates",
+      "sha256": "149ee9e846ac391658a419d26dc0dd00d6ac7d8344bf74f21a20ac2740323de9",
+      "version": "qemu-nbd 11.1.3 (qemu-11.1.3-1.fc45)"
+    }
+  ],
+  "host_tools_recorded_versions": {
+    "debugfs": "debugfs 1.47.4 (6-Mar-2025)",
+    "e2fsck": "e2fsck 1.47.4 (6-Mar-2025)",
+    "mke2fs": "mke2fs 1.47.4 (6-Mar-2025)"
+  },
+  "name": "ffff-userland-sdk-toolchain-lock",
+  "note": "Offline fixed toolchain record for tools/userland-sdk. All paths are relative to the repository root; no downloads are performed.",
+  "schema": 1,
+  "source_manifests": {}
+}

@@ -1,0 +1,7 @@
+#!/bin/bash
+set -eu
+q="$(cd "$(dirname "$0")/../../toolchains/qemu-rv64" && pwd)"
+if [ -n "${FFFF_QEMU_SYSTEM:-}" ]; then
+    exec "$FFFF_QEMU_SYSTEM" -L "$q/pc-bios" "$@"
+fi
+exec "$q/bin/qemu-system-riscv64" -L "$q/pc-bios" "$@"

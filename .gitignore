@@ -1,0 +1,8 @@
+/build/
+**/target/
+**/__pycache__/
+**/.bsp/
+**/.metals/
+/toolchains/
+vivado_featurestore.json
+/assets/

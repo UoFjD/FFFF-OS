@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Run offline host-side Mock tests for os/src/mm/vm.rs.
+set -euo pipefail
+here="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
+repo="$(cd -- "$here/../../.." && pwd -P)"
+# shellcheck disable=SC1091
+source "$repo/tools/env.sh"
+cd "$here"
+exec "$CARGO" test --offline "$@"

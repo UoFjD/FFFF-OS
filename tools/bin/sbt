@@ -1,0 +1,13 @@
+#!/bin/bash
+set -eu
+root="$(cd "$(dirname "$0")/../.." && pwd)"
+b="$root/build"
+h="$root/toolchains/hdl"
+mkdir -p "$b/home" "$b/tmp"
+export HOME="$b/home" JAVA_HOME="$h/jdk" COURSIER_CACHE="$b/cache/coursier"
+export PATH="$JAVA_HOME/bin:$PATH"
+export JAVA_TOOL_OPTIONS="-Duser.home=$HOME -Djava.io.tmpdir=$b/tmp -XX:ActiveProcessorCount=1 -Xmx2100m"
+exec "$JAVA_HOME/bin/java" -Dsbt.supershell=false -Dsbt.log.noformat=true -Dsbt.override.build.repos=true \
+ -Dsbt.repository.config="$h/repositories" -Dsbt.boot.directory="$b/cache/sbt-boot" \
+ -Dsbt.global.base="$b/cache/sbt-global" -Dsbt.ivy.home="$b/cache/ivy" \
+ -Dcoursier.cache="$COURSIER_CACHE" -Dsbt.task.cpus=1 -jar "$h/sbt-launch-1.6.0.jar" "$@"

@@ -1,0 +1,97 @@
+/* FFFF-OS Linker Script Template (parameterized by os/build.rs from bsp_gen.rs) */
+OUTPUT_ARCH(riscv)
+ENTRY(_start)
+
+KERNEL_VA_BASE   = 0xFFFFFFFF80000000;
+DDR_BASE         = @DDR_BASE@;
+RESET_VECTOR     = @RESET_VECTOR@;
+BOOTINFO_PA      = @BOOTINFO_PA@;
+KERNEL_VA_OFFSET = KERNEL_VA_BASE - DDR_BASE;
+
+PHDRS
+{
+    mboot  PT_LOAD FLAGS(7); /* R | W | X (physical M-mode firmware + S-boot trampoline) */
+    text   PT_LOAD FLAGS(5); /* R | X     (high-half S-mode kernel code) */
+    rodata PT_LOAD FLAGS(4); /* R         (high-half S-mode kernel rodata) */
+    data   PT_LOAD FLAGS(6); /* R | W     (high-half S-mode kernel data + bss) */
+}
+
+SECTIONS
+{
+    . = RESET_VECTOR;
+
+    _mboot_start = .;
+
+    .mboot.text : ALIGN(4096) {
+        KEEP(*(.text.mboot.entry))
+        KEEP(*(.text.mboot))
+    } :mboot
+
+    .mboot.rodata : ALIGN(4096) {
+        KEEP(*(.rodata.mboot))
+        KEEP(*(.rodata.*m_misaligned_emulate*))
+    } :mboot
+
+    .mboot.bss (NOLOAD) : ALIGN(4096) {
+        _mboot_bss_start = .;
+        KEEP(*(.bss.mboot))
+        . = ALIGN(4096);
+        _mboot_bss_end = .;
+    } :mboot
+
+    . = ALIGN(4096);
+    _mboot_end = .;
+
+    /* Switch to Sv39 canonical high-half VA with constant physical offset */
+    . = _mboot_end + KERNEL_VA_OFFSET;
+
+    _kernel_text_start = .;
+    .text : AT(ADDR(.text) - KERNEL_VA_OFFSET) ALIGN(4096) {
+        *(.text .text.*)
+    } :text
+    . = ALIGN(4096);
+    _kernel_text_end = .;
+
+    _kernel_rodata_start = .;
+    .rodata : AT(ADDR(.rodata) - KERNEL_VA_OFFSET) ALIGN(4096) {
+        *(.rodata .rodata.*)
+        *(.srodata .srodata.*)
+        . = ALIGN(4096);
+        _user_selftest_start = .;
+        KEEP(*(.user_selftest))
+        . = ALIGN(4096);
+        _user_selftest_end = .;
+    } :rodata
+    . = ALIGN(4096);
+    _kernel_rodata_end = .;
+
+    _kernel_data_start = .;
+    .data : AT(ADDR(.data) - KERNEL_VA_OFFSET) ALIGN(4096) {
+        *(.data .data.*)
+        *(.sdata .sdata.*)
+    } :data
+    . = ALIGN(4096);
+    _kernel_data_end = .;
+
+    _kernel_bss_start = .;
+    .bss (NOLOAD) : AT(ADDR(.bss) - KERNEL_VA_OFFSET) ALIGN(4096) {
+        *(.bss .bss.*)
+        *(.sbss .sbss.*)
+        *(COMMON)
+    } :data
+    . = ALIGN(4096);
+    _kernel_bss_end = .;
+
+    _kernel_bss_pa_start = _kernel_bss_start - KERNEL_VA_OFFSET;
+    _kernel_bss_pa_end   = _kernel_bss_end - KERNEL_VA_OFFSET;
+    _kernel_end_pa       = _kernel_bss_end - KERNEL_VA_OFFSET;
+
+    ASSERT(_mboot_start == RESET_VECTOR, "M-boot entry must start at RESET_VECTOR")
+    ASSERT(_kernel_end_pa <= BOOTINFO_PA, "Kernel image overlaps reserved BOOTINFO_PA")
+
+    /DISCARD/ : {
+        *(.eh_frame*)
+        *(.comment)
+        *(.note*)
+    }
+}
